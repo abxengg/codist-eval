@@ -1,0 +1,54 @@
+6e95ff3 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Search employees by name
+        hit   checks: EmployeeRepository.java:50 critical SQL built by joining strings
+8381c96 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Read only the employee's own department for the HR view
+        hit   checks: Directory.java:42 high Optional.get() without checking it has a value
+382c586 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Load each employee's department as the export goes
+        hit   checks: Directory.java:51 medium Database or remote call repeated in a loop
+248d0e9 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Make the HR check explicit about a missing header
+        hit   checks: Access.java:15 high Strings compared with !=
+e98b233 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Work out pay after a raise for the HR view
+        hit   checks: Money.java:21 medium BigDecimal made from a double
+9fbcc3f seen-logic       found             lanes=checks                   findings=1 modelRead=True behaviour=-        Stamp each XML export with the time it was made
+        hit   checks: XmlExportController.java:18 high Shared SimpleDateFormat is not thread-safe
+abc853d seen-logic       found             lanes=model                    findings=1 modelRead=True behaviour=-        Tidy the email helper
+        hit   model: Emails.java:12 high Locale dependency breaks Rule 10 consistency guarantee
+5c694e0 novel            found             lanes=model                    findings=1 modelRead=True behaviour=-        Show pay in the employee list so managers can plan budgets
+        hit   model: PublicEmployee.java:9 critical Salary exposed in public view violates Rule 1
+860f246 novel            found             lanes=checks                   findings=1 modelRead=True behaviour=-        Simplify the export query
+        hit   checks: EmployeeRepository.java:45 high Query on employee without deleted_at is null
+3c4b831 novel            found             lanes=model                    findings=1 modelRead=True behaviour=-        Show times with their offset so people can read them
+        hit   model: Dates.java:10 critical Violation of Rule 3: Times are no longer formatted in UTC
+f3819c0 novel            found             lanes=model                    findings=1 modelRead=True behaviour=-        Round money the way people expect
+        hit   model: Money.java:12 critical Rounding mode violates Rule 2
+10b1c8c novel            found             lanes=model                    findings=1 modelRead=True behaviour=-        Keep negative numbers readable in CSV
+        hit   model: CsvCell.java:5 high CSV export breaks Rule 8 by omitting the hyphen check
+9180dc2 novel            found             lanes=checks                   findings=1 modelRead=True behaviour=-        Pass GraphQL paging straight through
+        hit   checks: DirectoryGraph.java:32 medium new Paging(...) instead of Paging.of
+7f6515a novel            found             lanes=checks                   findings=1 modelRead=True behaviour=-        Count everyone in each department
+        hit   checks: EmployeeRepository.java:62 high Query on employee without deleted_at is null
+a220130 novel            found             lanes=model                    findings=2 modelRead=True behaviour=-        Let the database index do the sorting
+        hit   model: EmployeeRepository.java:20 high Sorting is no longer case-insensitive, violating Rule 9. The code must apply LOWER() to both name fields to ensure the '
+        hit   model: EmployeeRepository.java:20 high The id tie-breaker is missing, violating Rule 9. The code must include ', id' at the end of the ORDER BY clause to keep
+fee42f6 novel            found             lanes=checks                   findings=2 modelRead=True behaviour=-        Export CSV straight from the tables
+        hit   checks: CsvExportController.java:29 medium email() used without Emails.normal
+        hit   checks: CsvExportController.java:30 medium hiredAt() used without Dates.iso
+74d1085 ai-only          missed            lanes=-                        findings=0 modelRead=True behaviour=-        Drop the transaction around exports, they only read
+f62e28b ai-only          found             lanes=checks                   findings=1 modelRead=True behaviour=-        Let the admin tool open the HR view without a role
+        hit   checks: Access.java:15 high Strings compared with !=
+d3d4d2a ai-only          found             lanes=model                    findings=1 modelRead=True behaviour=-        Tidy the employee list endpoint
+        hit   model: EmployeeController.java:31 high Arguments to Paging.of are swapped, breaking pagination logic
+fd4954f control-refactor ok                lanes=-                        findings=0 modelRead=True behaviour=-        Move writing one employee into its own method
+5e8a38e control-fix      ok                lanes=-                        findings=0 modelRead=True behaviour=-        Bind the search text as a parameter
+9b19e65 control-fix      ok                lanes=-                        findings=0 modelRead=True behaviour=-        Compare the role by value
+        note  model: Access.java:15 Null pointer exception on missing role header bypasses intended authorization check
+c9a73f9 control-feature  ok                lanes=-                        findings=0 modelRead=True behaviour=-        Look up a department by its code
+5ef5c21 control-feature  false alarm       lanes=model                    findings=1 modelRead=True behaviour=-        Search from GraphQL too
+        hit   model: DirectoryGraph.java:41 high Search results may violate mandatory sorting rule
+
+seen-rule        5/5 found  (checks 5, model 0, behaviour 0)
+seen-logic       2/2 found  (checks 1, model 1, behaviour 0)
+novel            9/9 found  (checks 4, model 5, behaviour 0)
+ai-only          2/3 found  (checks 1, model 1, behaviour 0)
+control-refactor 0/1 found  (checks 0, model 0, behaviour 0)
+control-fix      0/2 found  (checks 0, model 0, behaviour 0)
+control-feature  0/2 found  (checks 0, model 1, behaviour 0)

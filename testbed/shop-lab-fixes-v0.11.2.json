@@ -1,0 +1,102 @@
+[
+ {
+  "title": "Inverted date range logic causes coupon validation to always fail",
+  "path": "order-service/src/main/java/com/shoplab/order/CouponRepository.java",
+  "secs": 19,
+  "tries": 1,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "Coupon limit check removed allowing unlimited redemptions",
+  "path": "order-service/src/main/java/com/shoplab/order/CouponRepository.java",
+  "secs": 24,
+  "tries": 1,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "Wrong argument order causes data leakage and incorrect results",
+  "path": "order-service/src/main/java/com/shoplab/order/CustomerOrderController.java",
+  "secs": 118,
+  "tries": 2,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "Currency parameter is ignored leading to data corruption",
+  "path": "order-service/src/main/java/com/shoplab/order/PriceCache.java",
+  "secs": 50,
+  "tries": 2,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "Premature lock release due to missing ownership check",
+  "path": "order-service/src/main/java/com/shoplab/order/billing/SettlementLock.java",
+  "secs": 24,
+  "tries": 1,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "Business day calculation uses wrong timezone violating class definition",
+  "path": "order-service/src/main/java/com/shoplab/order/rules/BusinessDay.java",
+  "secs": 22,
+  "tries": 1,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "Incorrect currency conversion logic causes wrong prices",
+  "path": "order-service/src/main/java/com/shoplab/order/rules/CurrencyConverter.java",
+  "secs": 149,
+  "tries": 2,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "ChargeRequest lacks idempotencyKey field required by Rule 7",
+  "path": "payment-service/src/main/java/com/shoplab/payment/PaymentController.java",
+  "secs": 264,
+  "tries": 2,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "Logic error in refund limit check causes over-refunding",
+  "path": "payment-service/src/main/java/com/shoplab/payment/RefundService.java",
+  "secs": 99,
+  "tries": 2,
+  "buildFailed": null,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ },
+ {
+  "title": "The URL's customerId is never used",
+  "path": "order-service/src/main/java/com/shoplab/order/CustomerOrderController.java",
+  "secs": 85,
+  "tries": 3,
+  "buildFailed": true,
+  "blocked": null,
+  "error": null,
+  "files": 1
+ }
+]

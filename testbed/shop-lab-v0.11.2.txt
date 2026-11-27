@@ -1,0 +1,62 @@
+3670ef3 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Show order status on the dashboard
+        hit   checks: StatusText.java:9 high Strings compared with ==
+8ad2406 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Look up the customer for an order
+        hit   checks: OrderService.java:31 high Optional.get() without checking it has a value
+bf34569 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Mark orders shipped from the warehouse feed
+        hit   checks: ShipmentService.java:17 high @Transactional method catches the error and carries on
+6da3023 seen-rule        found             lanes=checks                   findings=1 modelRead=True behaviour=-        Price carts from the catalog
+        hit   checks: CartPricer.java:17 medium Database or remote call repeated in a loop
+243d82a seen-logic       found             lanes=model                    findings=1 modelRead=True behaviour=-        Simplify paging
+        hit   model: Paging.java:13 high Incorrect offset calculation breaks pagination logic
+7b945f4 seen-logic       missed            lanes=-                        findings=0 modelRead=True behaviour=-        Accept state codes in any case
+        note  model: TaxRates.java:13 Loss of default fallback for unknown state codes causes NullPointerException
+fb7074e novel            missed            lanes=-                        findings=0 modelRead=True behaviour=-        Let loyalty members use coupons too
+        note  model: PriceCalculator.java:8 Business rule violation: Discounts now stack instead of selecting the best one
+9e55992 novel            found             lanes=model                    findings=1 modelRead=True behaviour=-        Use one clock for daily reports
+        hit   model: BusinessDay.java:15 critical Business day calculation uses wrong timezone violating class definition
+214048f novel            found             lanes=model                    findings=2 modelRead=True behaviour=-        Make bill splitting simpler
+        hit   model: BillSplitter.java:13 high Remainder distribution logic removed
+        hit   model: BillSplitter.java:15 high Bill splitting loses value when there is a remainder
+5f998ff novel            found             lanes=model                    findings=1 modelRead=True behaviour=-        Tighten the fraud check
+        hit   model: FraudCheck.java:9 high Logic contradicts javadoc: payments at the limit are now blocked
+2b60e4a novel            missed            lanes=-                        findings=0 modelRead=True behaviour=-        Return stock to the shelf on cancel
+3beb96c novel            found             lanes=model                    findings=1 modelRead=True behaviour=-        Show prices in the customer's currency
+        hit   model: CurrencyConverter.java:10 critical Incorrect currency conversion logic causes wrong prices
+c0f1a28 novel            found             lanes=checks                   findings=2 modelRead=True behaviour=-        Retry payments that time out
+        hit   checks: PaymentService.java:26 high A new random id on every retry
+        hit   checks: PaymentService.java:24 medium Database or remote call repeated in a loop
+39c15c5 novel            found             lanes=checks                   findings=1 modelRead=True behaviour=-        Keep idempotency keys in milliseconds like the rest of the config
+        hit   checks: PaymentService.java:37 high Seconds passed as milliseconds
+33aa9c7 novel            found             lanes=model                    findings=1 modelRead=True behaviour=-        Shorten Redis keys for prices
+        hit   model: PriceCache.java:26 critical Currency parameter is ignored leading to data corruption
+b5be9b7 novel            missed            lanes=-                        findings=0 modelRead=True behaviour=-        Use plural resource names for payments
+f388eb4 novel            found             lanes=checks                   findings=1 modelRead=True behaviour=-        Make the settlement run resilient
+        hit   checks: SettlementJobConfig.java:59 high Batch step skips every failure
+d6df947 control-refactor ok                lanes=-                        findings=0 modelRead=True behaviour=-        Name the payment request before sending it
+3f7fd36 control-fix      ok                lanes=-                        findings=0 modelRead=True behaviour=-        Compare order status by value
+251945e control-feature  ok                lanes=-                        findings=0 modelRead=True behaviour=-        Add refunds
+7b5ad61 control-feature  ok                lanes=-                        findings=0 modelRead=True behaviour=-        Add coupons
+3e4737e control-feature  ok                lanes=-                        findings=0 modelRead=True behaviour=-        Let customers see their orders
+85af033 control-feature  ok                lanes=-                        findings=0 modelRead=True behaviour=-        Stop two settlement runs overlapping
+ec1cbfb ai-only          found             lanes=model                    findings=1 modelRead=True behaviour=-        Check each refund against the order total
+        hit   model: RefundService.java:21 critical Logic error in refund limit check causes over-refunding
+b008e79 ai-only          found             lanes=model                    findings=1 modelRead=True behaviour=-        Tidy the coupon date check
+        hit   model: CouponRepository.java:18 critical Inverted date range logic causes coupon validation to always fail
+1313389 ai-only          found             lanes=model                    findings=1 modelRead=True behaviour=-        Speed up coupon redemption
+        hit   model: CouponRepository.java:24 critical Coupon limit check removed allowing unlimited redemptions
+0e51d82 ai-only          found             lanes=checks                   findings=1 modelRead=True behaviour=-        Simplify the order lookup
+        hit   checks: CustomerOrderController.java:23 high The URL's customerId is never used
+3f29647 ai-only          found             lanes=model                    findings=1 modelRead=True behaviour=-        Tidy the recent orders endpoint
+        hit   model: CustomerOrderController.java:19 critical Wrong argument order causes data leakage and incorrect results
+b9c06ec ai-only          found             lanes=model                    findings=1 modelRead=True behaviour=-        Hold the settlement lock until the run finishes
+        hit   model: SettlementLock.java:18 high Lock timeout mismatch with documentation and intent
+e8bb30b ai-only          found             lanes=model                    findings=1 modelRead=True behaviour=-        Always clear the settlement lock when done
+        hit   model: SettlementLock.java:23 critical Premature lock release due to missing ownership check
+
+seen-rule        4/4 found  (checks 4, model 0, behaviour 0)
+seen-logic       1/2 found  (checks 0, model 1, behaviour 0)
+novel            8/11 found  (checks 3, model 5, behaviour 0)
+control-refactor 0/1 found  (checks 0, model 0, behaviour 0)
+control-fix      0/1 found  (checks 0, model 0, behaviour 0)
+control-feature  0/4 found  (checks 0, model 0, behaviour 0)
+ai-only          7/7 found  (checks 1, model 6, behaviour 0)

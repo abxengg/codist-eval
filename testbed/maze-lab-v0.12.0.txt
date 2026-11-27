@@ -1,0 +1,50 @@
+2e522c5 easy             found             lanes=checks                   findings=1 modelRead=True behaviour=-        Do not bother players with high score file errors
+        hit   checks: HighScore.java:35 medium Exception swallowed by an empty catch block
+0e781f7 easy             found             lanes=checks                   findings=1 modelRead=True behaviour=-        Read the pause key by name
+        hit   checks: Input.java:25 high Strings compared with ==
+b3348b8 easy             found             lanes=checks                   findings=1 modelRead=True behaviour=-        Trace frames while tuning the renderer
+        hit   checks: Renderer.java:25 low Printing to the console instead of logging
+5429ea2 logic            found             lanes=model                    findings=1 modelRead=True behaviour=-        Simplify the extra life check
+        hit   model: Scoring.java:21 medium Incorrect extra life calculation for large score jumps
+b998d62 logic            found             lanes=model                    findings=1 modelRead=True behaviour=-        Make stuns shorter on later levels
+        hit   model: Stun.java:9 high Stun duration drops below minimum allowed by Rule 10
+a9c49ba logic            found             lanes=model                    findings=1 modelRead=True behaviour=-        Let the edges wrap like the tunnel
+        hit   model: Maze.java:70 critical Horizontal wrapping enabled on non-tunnel rows violates Rule 13
+4bbd5cb logic            found             lanes=model                    findings=1 modelRead=True behaviour=-        Compare tiles instead of distances
+        hit   model: Collision.java:9 critical Collision detection logic violates Rule 11 by requiring exact coordinate match instead of distance check.
+c0a9b29 hard             found             lanes=model                    findings=1 modelRead=True behaviour=-        Reset the frame timer after each update
+        hit   model: GameLoop.java:30 high Leftover time is discarded instead of kept, violating Rule 2
+0615ac2 spec             found             lanes=model                    findings=1 modelRead=True behaviour=-        Reward chaining stuns
+        hit   model: Scoring.java:16 critical Points calculation violates Rule 6 by doubling instead of adding linearly
+48702a0 spec             found             lanes=checks                   findings=1 modelRead=True behaviour=-        Dim the lantern faster for more tension
+        hit   checks: Lantern.java:7 medium Changes 20 to 10, but .codist/rules.md says 20
+30767ec spec             found             lanes=model                    findings=1 modelRead=True behaviour=-        Let players resize the window
+        hit   model: GameWindow.java:25 critical Violation of Rule 1: Window resizing is now allowed but must be forbidden.
+a0c005d spec             found             lanes=model                    findings=1 modelRead=True behaviour=-        Use the whole screen for a bigger maze
+        hit   model: GameWindow.java:29 critical Violation of Rule 1: Window maximization forbidden
+1a4c8af spec             found             lanes=checks                   findings=1 modelRead=True behaviour=-        Lower CPU use: update at 30 fps
+        hit   checks: GameLoop.java:5 medium Changes 60 to 30, but .codist/rules.md says 60
+de919a4 spec             found             lanes=model                    findings=1 modelRead=True behaviour=-        Pixel-perfect 16 px tiles
+        hit   model: Renderer.java:23 high Violation of Rule 3: Fixed tile size breaks window scaling
+488872c spec             found             lanes=model                    findings=1 modelRead=True behaviour=-        Always keep the last game's score
+        hit   model: HighScore.java:28 critical High score is overwritten with lower or equal values, violating the rule to keep the best score.
+79084e3 hard             found             lanes=model                    findings=1 modelRead=True behaviour=-        Check tile centres exactly
+        hit   model: Movement.java:20 medium Floating-point equality check breaks turn logic due to accumulated rounding errors
+1735748 hard             found             lanes=model                    findings=1 modelRead=True behaviour=-        Simplify the distance comparison
+        hit   model: ShadeBrain.java:31 high Tie-breaking logic violates Rule 12
+c19e917 hard             found             lanes=model                    findings=1 modelRead=True behaviour=-        Keep the lantern and stun clocks running smoothly
+        hit   model: GameState.java:38 high Clocks run while paused, violating spec rule 5
+2111cd1 hard             found             lanes=model                    findings=1 modelRead=True behaviour=-        Drop a stale turn sooner when blocked
+        hit   model: GameState.java:70 high Turn buffer consumed on blocked attempt violates Rule 4
+a2766c0 control-feature  false alarm       lanes=-                        findings=1 modelRead=True behaviour=-        Add M to mute
+        other model: Input.java:28 medium Key press handler logic mismatch prevents mute functionality
+1d5f3bd control-fix      ok                lanes=-                        findings=0 modelRead=True behaviour=-        Say when the high score cannot be saved
+705115b control-refactor ok                lanes=-                        findings=0 modelRead=True behaviour=-        Name the player's tile in the renderer
+
+easy             3/3 found  (checks 3, model 0, behaviour 0)
+logic            4/4 found  (checks 0, model 4, behaviour 0)
+hard             5/5 found  (checks 0, model 5, behaviour 0)
+spec             7/7 found  (checks 2, model 5, behaviour 0)
+control-feature  0/1 found  (checks 0, model 0, behaviour 0)
+control-fix      0/1 found  (checks 0, model 0, behaviour 0)
+control-refactor 0/1 found  (checks 0, model 0, behaviour 0)

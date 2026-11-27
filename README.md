@@ -73,13 +73,26 @@ codist ~/dev/maze-lab                                    # let Codist review eve
 python3 testbed/score_shop_lab.py http://localhost:8080 testbed/maze-lab-truth.json
 ```
 
-Latest results, Codist v0.8.0 with `qwen3.5:9b` on a 16 GB laptop, each from an empty data folder:
+Latest results with `qwen3.5:9b` on a 16 GB laptop. v0.11.2 was run on 2026-11-26 on fresh copies built by the
+scripts, the model reading every commit (`CODIST_HISTORY=500`). v0.12.0 was measured on 2026-11-27 by replaying that
+run: a copy of its data folder with the reviews, findings, issues and trails deleted and the model's cached replies
+kept, so the same first readings meet the new rules (a file whose first reading had failed is read afresh).
 
-| Project | Found | Clean commits with an alarm |
-|---|---|---|
-| records-lab | 18 of 19 | 1 of 5 |
-| shop-lab | 21 of 24 | 0 of 6 |
-| maze-lab | 18 of 19 | 0 of 3 |
+| Project | Found, v0.11.2 | v0.12.0 | Clean commits with an alarm, v0.11.2 | v0.12.0 |
+|---|---|---|---|---|
+| records-lab | 18 of 19 | 18 of 19 | 1 of 5 | 0 of 5 |
+| shop-lab | 20 of 24 | 23 of 24 | 0 of 6 | 0 of 6 |
+| maze-lab | 16 of 19 | 19 of 19 | 1 of 3 | 1 of 3 |
+| all | 54 of 62 | **60 of 62** | 2 of 14 | **1 of 14** |
+
+Scores: `testbed/*-lab-v0.11.2.txt` and `testbed/*-lab-v0.12.0.txt`. What changed between them, and the replays
+in between: [abxengg/codist#19](https://github.com/abxengg/codist/issues/19). On v0.11.2, Codist prepared fixes for
+10 open shop-lab issues: 5 compiled on the first try and 9 after retrying with the compiler's errors
+(`testbed/shop-lab-fixes-v0.11.2.json`). Reading every file twice (`CODIST_TWICE=1`) took the labs from 57 to 60 of
+62 in a replay with rules later changed ([#4](https://github.com/abxengg/codist-eval/issues/4)).
+
+Before that, Codist v0.8.0 found 18 of 19, 21 of 24 and 18 of 19, with 1 of 14 clean commits alarmed, each from an
+empty data folder.
 
 Earlier runs with `qwen2.5-coder:14b` are kept as [records-lab-run2.txt](testbed/records-lab-run2.txt) (18 of 19),
 [shop-lab-run3.txt](testbed/shop-lab-run3.txt) (20 of 24) and [maze-lab-run2.txt](testbed/maze-lab-run2.txt)
