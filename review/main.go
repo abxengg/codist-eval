@@ -1,7 +1,8 @@
 // review measures what Codist's review finds on real bugs, with and without an option, on the same bugs.
 //
 // For each bug it checks out the fixed commit, commits the bug back in (the fix reversed, main code only), and
-// reviews that commit once per variant. The commit message only names the changed files, so it gives nothing away. A finding within 3 lines of a line the bug commit adds counts as located:
+// reviews that commit once per variant. Then it commits the fix again on top and reviews that too: the fix is code
+// that is right, so every alarm on it is a false alarm (-fixed, on by default). The commit message only names the changed files, so it gives nothing away. A finding within 3 lines of a line the bug commit adds counts as located:
 // an upper bound, since a finding near the bug may not name it, so read the located findings before quoting them.
 //
 //	go run ./review -model qwen2.5-coder:7b -out results.json ../behaviour/bugs.txt
@@ -49,6 +50,7 @@ type result struct {
 	Bug      string
 	Without  variant
 	With     variant
+	Fixed    *variant `json:",omitempty"` // the fix committed again: alarms here are false alarms
 	Targets  map[string][]int
 	Problems string `json:",omitempty"`
 }
@@ -60,6 +62,7 @@ func main() {
 	cache := flag.String("cache", filepath.Join(os.Getenv("HOME"), ".cache/codist-bench/repos"), "benchmark clones")
 	once := flag.Bool("once", false, "review each bug once, without the second-reading variant")
 	withTrail = flag.Bool("trail", false, "record how Codist decided each finding")
+	reviewFix := flag.Bool("fixed", true, "also review the fix committed again, to count false alarms")
 	flag.Parse()
 	list, err := os.ReadFile(flag.Arg(0))
 	if err != nil {
@@ -82,10 +85,14 @@ func main() {
 		if len(f) < 3 || done[f[0]] {
 			continue
 		}
-		res := runBug(f[0], filepath.Join(*cache, f[1]), f[2], client, *once)
+		res := runBug(f[0], filepath.Join(*cache, f[1]), f[2], client, *once, *reviewFix)
 		results = append(results, res)
-		fmt.Printf("%-45s without %d/%d  with %d/%d  %s\n", res.Bug, res.Without.Located, len(res.Without.Findings),
-			res.With.Located, len(res.With.Findings), res.Problems)
+		fixedAlarms := "-"
+		if res.Fixed != nil {
+			fixedAlarms = fmt.Sprint(alarms(*res.Fixed))
+		}
+		fmt.Printf("%-45s without %d/%d  with %d/%d  alarms on the fix %s  %s\n", res.Bug, res.Without.Located, len(res.Without.Findings),
+			res.With.Located, len(res.With.Findings), fixedAlarms, res.Problems)
 		b, _ := json.MarshalIndent(results, "", " ")
 		_ = os.WriteFile(*out, b, 0o644)
 	}
@@ -112,9 +119,34 @@ func main() {
 		}
 	}
 	fmt.Printf("one reading: located by an alarm (not a note) %d of %d usable bugs\n", alarm, usable)
+	reviewed, alarmed, total := 0, 0, 0
+	for _, r := range results {
+		if r.Fixed == nil || r.Fixed.Error != "" {
+			continue
+		}
+		reviewed++
+		if n := alarms(*r.Fixed); n > 0 {
+			alarmed++
+			total += n
+		}
+	}
+	if reviewed > 0 {
+		fmt.Printf("fixed versions: %d of %d with at least one alarm (%d alarms in all); notes are not counted\n", alarmed, reviewed, total)
+	}
 }
 
-func runBug(bug, cached, fixed string, client *model.Client, once bool) result {
+// alarms counts the findings shown as alarms, not notes.
+func alarms(v variant) int {
+	n := 0
+	for _, f := range v.Findings {
+		if !f.Note {
+			n++
+		}
+	}
+	return n
+}
+
+func runBug(bug, cached, fixed string, client *model.Client, once, reviewFix bool) result {
 	res := result{Bug: bug}
 	work, _ := os.MkdirTemp("", "codist-review-"+bug)
 	defer os.RemoveAll(work)
@@ -130,7 +162,7 @@ func runBug(bug, cached, fixed string, client *model.Client, once bool) result {
 	}
 	defer gitIn(cached, "worktree", "remove", "--force", tree)
 	// The patch is written as git gives it: trimming it cuts a last line that is only spaces, and git then calls it corrupt.
-	raw, err := exec.Command("git", "-C", tree, "diff", fixed, fixed+"~1", "--", "*.java", ":!*src/test*", ":!*/test/*").Output()
+	raw, err := exec.Command("git", "-C", tree, "diff", fixed, fixed+"~1", "--", "*.java", ":!*src/test*", ":!*/test/*", ":!test/*").Output()
 	if err != nil {
 		msg := err.Error()
 		if ee, ok := err.(*exec.ExitError); ok {
@@ -165,15 +197,12 @@ func runBug(bug, cached, fixed string, client *model.Client, once bool) result {
 	for _, ch := range changes {
 		res.Targets[ch.Path] = ch.Added
 	}
-	for i, twice := range []bool{false, true} {
-		if twice && once {
-			break
-		}
-		st, err := store.Open(filepath.Join(work, fmt.Sprint("db", i)), "r")
+	reviewOne := func(db, sha string, targets map[string][]int, twice bool) (variant, error) {
+		st, err := store.Open(filepath.Join(work, db), "r")
 		if err != nil {
-			res.Problems = err.Error()
-			return res
+			return variant{}, err
 		}
+		defer st.Close()
 		r := &review.Reviewer{Repo: repo, Store: st, Model: client, MaxFiles: 8}
 		start := time.Now()
 		v := variant{}
@@ -194,7 +223,7 @@ func runBug(bug, cached, fixed string, client *model.Client, once bool) result {
 					fd.Steps = tr.Steps[f.Key]
 				}
 			}
-			for _, t := range res.Targets[f.Path] {
+			for _, t := range targets[f.Path] {
 				if abs(f.Line-t) <= locate {
 					fd.Located = true
 				}
@@ -204,13 +233,49 @@ func runBug(bug, cached, fixed string, client *model.Client, once bool) result {
 			}
 			v.Findings = append(v.Findings, fd)
 		}
-		st.Close()
+		return v, nil
+	}
+	for i, twice := range []bool{false, true} {
+		if twice && once {
+			break
+		}
+		v, err := reviewOne(fmt.Sprint("db", i), sha, res.Targets, twice)
+		if err != nil {
+			res.Problems = err.Error()
+			return res
+		}
 		if twice {
 			res.With = v
 		} else {
 			res.Without = v
 		}
 	}
+	if !reviewFix {
+		return res
+	}
+	// The fix, committed again on top of the bug, with a message that names only the files. It is right, so any
+	// alarm on it is a false alarm.
+	if msg, err := gitIn(tree, "revert", "--no-edit", sha); err != nil {
+		res.Fixed = &variant{Error: "revert: " + msg}
+		return res
+	}
+	names, _ := gitIn(tree, "diff", "--name-only", "HEAD~1", "HEAD")
+	var files []string
+	for _, p := range strings.Fields(names) {
+		files = append(files, filepath.Base(p))
+	}
+	_, _ = gitIn(tree, "commit", "-q", "--amend", "-m", "Update "+strings.Join(files, ", "))
+	fsha := repo.Head()
+	fchanges, _ := repo.Changes(fsha)
+	ftargets := map[string][]int{}
+	for _, ch := range fchanges {
+		ftargets[ch.Path] = ch.Added
+	}
+	v, err := reviewOne("db-fixed", fsha, ftargets, false)
+	if err != nil {
+		v.Error = err.Error()
+	}
+	res.Fixed = &v
 	return res
 }
 
