@@ -98,6 +98,17 @@ Earlier runs with `qwen2.5-coder:14b` are kept as [records-lab-run2.txt](testbed
 [shop-lab-run3.txt](testbed/shop-lab-run3.txt) (20 of 24) and [maze-lab-run2.txt](testbed/maze-lab-run2.txt)
 (15 of 19). The changed numbers the game's spec states, its misses then, are now caught without the model. `triage/` holds the experiment behind the feedback triage model.
 
+## Other experiments
+
+- `mutants/`: plants small bugs in a repository's own code, one commit each in a scratch copy, and counts what Codist
+  catches by running the code, by its checks and (with `-model`) by the model. Planted bugs are simpler than real ones,
+  so the numbers are an upper bound on recall and say nothing about false alarms.
+  `go run ./mutants -repo ~/dev/some-repo -n 40 [-model qwen2.5-coder:14b] [-out results.json]`
+- `surprise/`: asks whether a buggy line is more surprising to the local model than the line it replaced, as a way to
+  rank lines and files ("On the Naturalness of Buggy Code", Ray et al., 2015).
+- `mirofish/`: seed documents and setup notes for running [MiroFish](https://github.com/666ghj/MiroFish) persona
+  simulations about Codist; see [mirofish/setup.md](mirofish/setup.md).
+
 ## Licence
 
 Source available under the [PolyForm Noncommercial License 1.0.0](LICENSE): free for any noncommercial purpose, such
