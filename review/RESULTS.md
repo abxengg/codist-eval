@@ -21,7 +21,8 @@ again on top of the bug), so every alarm on it is on code that is right; and Moc
 | with an alarm from the path-count check (`… has N paths`) | 28 (34 alarms); 2 have both |
 
 - **Alarms, not notes:** 41 of the 45 named bugs were shown as alarms, against 28 of 49. The filters of v0.14.0 keep
-  the bugs the model found.
+  the bugs the model found. Counted without labels, a located finding that is an alarm: 56 of 119 against 38; paired,
+  31 both, 25 only now, 7 only before (sign test p = 0.002). Located at all: 65 against 67, the same within noise.
 - **Named:** 45 against 49 is within what one reading of a small model varies: 37 bugs are named in both runs, 8
   only now, 12 only before (7 of them have no finding near the bug this time). Together 57 of 119.
 - **False alarms:** the model raised an alarm on 27 of 115 versions that are right (23%). Half of all alarms on
