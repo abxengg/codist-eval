@@ -1,0 +1,131 @@
+2026/11/28 22:36:54 INFO dropped model findings lib=review sha=35ebcf6 path=src/main/java/org/apache/commons/lang3/text/translate/CharSequenceTranslator.java count=1
+Lang-17                                       without 0/0  with 0/0  alarms on the fix 3  
+Lang-20                                       without 2/2  with 0/0  alarms on the fix 1  
+2026/11/28 22:47:45 INFO dropped model findings lib=review sha=730020a path=src/main/java/org/apache/commons/lang3/math/NumberUtils.java count=1
+2026/11/28 22:49:35 INFO dropped model findings lib=review sha=145c651 path=src/main/java/org/apache/commons/lang3/math/NumberUtils.java count=2
+Lang-27                                       without 0/1  with 0/0  alarms on the fix 1  
+Lang-34                                       without 0/0  with 0/0  alarms on the fix 2  
+2026/11/28 22:55:56 INFO dropped model findings lib=review sha=a893f33 path=src/java/org/apache/commons/lang3/math/NumberUtils.java count=2
+2026/11/28 22:57:58 INFO dropped model findings lib=review sha=9a16405 path=src/java/org/apache/commons/lang3/math/NumberUtils.java count=2
+Lang-36                                       without 0/2  with 0/0  alarms on the fix 2  
+2026/11/28 23:04:34 INFO dropped model findings lib=review sha=6d1801c path=src/java/org/apache/commons/lang/ClassUtils.java count=1
+Lang-41                                       without 1/3  with 0/0  alarms on the fix 2  
+2026/11/28 23:09:21 INFO dropped model findings lib=review sha=6765ca3 path=src/java/org/apache/commons/lang/builder/EqualsBuilder.java count=2
+Lang-48                                       without 1/1  with 0/0  alarms on the fix 1  
+2026/11/28 23:10:55 INFO dropped model findings lib=review sha=ae9078b path=src/java/org/apache/commons/lang/NumberUtils.java count=1
+2026/11/28 23:12:59 INFO dropped model findings lib=review sha=ae9078b path=src/java/org/apache/commons/lang/math/NumberUtils.java count=1
+2026/11/28 23:14:33 INFO dropped model findings lib=review sha=888ffb3 path=src/java/org/apache/commons/lang/NumberUtils.java count=1
+2026/11/28 23:16:04 INFO dropped model findings lib=review sha=888ffb3 path=src/java/org/apache/commons/lang/math/NumberUtils.java count=1
+Lang-58                                       without 0/2  with 0/0  alarms on the fix 2  
+2026/11/28 23:17:27 INFO dropped model findings lib=review sha=108cb5c path=src/main/java/org/apache/commons/lang3/math/NumberUtils.java count=1
+2026/11/28 23:19:36 INFO dropped model findings lib=review sha=c6f5f3b path=src/main/java/org/apache/commons/lang3/math/NumberUtils.java count=2
+Lang-7                                        without 1/2  with 0/0  alarms on the fix 1  
+Math-30                                       without 1/1  with 0/0  alarms on the fix 0  
+2026/11/28 23:26:12 INFO dropped model findings lib=review sha=2b02c07 path=src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java count=2
+Math-44                                       without 0/1  with 0/0  alarms on the fix 1  
+2026/11/28 23:30:32 WARN model went silent; call ended lib=model model=qwen3.5:9b after=30s reply="{\"reason\": \"The new code at line 238 enters an infinite loop if count is less than index but count never increases enough to reach or exceed index because idx starts at 1 and increments, while count o"
+2026/11/28 23:30:32 WARN second look failed; finding kept as it was lib=review sha=5791e85 path=src/main/java/org/apache/commons/math/util/MultidimensionalCounter.java line=237 err="the model stopped writing words after: {\"reason\": \"The new code at line 238 enters an infinite loop if count is less than index but count never increases enough to reach or exceed index because idx starts at 1 and increments, while count o"
+Math-56                                       without 3/3  with 0/0  alarms on the fix 0  
+Math-58                                       without 1/1  with 0/0  alarms on the fix 0  
+Math-59                                       without 1/1  with 0/0  alarms on the fix 1  
+2026/11/28 23:42:07 WARN model went silent; call ended lib=model model=qwen3.5:9b after=30s reply="{\n\"change\": \"The commit removed the implementation of the five-argument optimize method that used a specific startValue for the first iteration, replacing it with a stub that delegates to the four-arg"
+2026/11/28 23:42:07 WARN model could not review file lib=review sha=9bb1132 path=src/main/java/org/apache/commons/math/optimization/univariate/MultiStartUnivariateRealOptimizer.java err="the model stopped writing words after: {\n\"change\": \"The commit removed the implementation of the five-argument optimize method that used a specific startValue for the first iteration, replacing it with a stub that delegates to the four-arg"
+Math-62                                       without 0/0  with 0/0  alarms on the fix 0  
+2026/11/28 23:47:36 INFO dropped model findings lib=review sha=be05f9d path=src/main/java/org/apache/commons/math/util/MathUtils.java count=1
+Math-63                                       without 0/1  with 0/0  alarms on the fix 3  
+Math-69                                       without 1/1  with 0/0  alarms on the fix 1  
+Math-82                                       without 1/1  with 0/0  alarms on the fix 0  
+Math-87                                       without 0/0  with 0/0  alarms on the fix 1  
+Mockito-22                                    without 1/1  with 0/0  alarms on the fix 0  
+Mockito-24                                    without 1/1  with 0/0  alarms on the fix 0  
+2026/11/29 00:08:49 INFO dropped model findings lib=review sha=654a2cf path=src/org/mockito/internal/stubbing/defaultanswers/ReturnsEmptyValues.java count=1
+2026/11/29 00:09:43 INFO dropped model findings lib=review sha=654a2cf path=src/org/mockito/internal/util/Primitives.java count=1
+2026/11/29 00:10:45 INFO dropped model findings lib=review sha=0d0e133 path=src/org/mockito/internal/stubbing/defaultanswers/ReturnsEmptyValues.java count=1
+2026/11/29 00:11:48 INFO dropped model findings lib=review sha=0d0e133 path=src/org/mockito/internal/util/Primitives.java count=1
+Mockito-26                                    without 1/1  with 0/0  alarms on the fix 1  
+2026/11/29 00:20:28 INFO dropped model findings lib=review sha=1059507 path=src/org/mockito/internal/configuration/DefaultInjectionEngine.java count=1
+2026/11/29 00:21:44 INFO dropped model findings lib=review sha=1059507 path=src/org/mockito/internal/configuration/injection/FinalMockCandidateFilter.java count=1
+Mockito-28                                    without 3/3  with 0/0  alarms on the fix 0  
+2026/11/29 00:28:17 INFO dropped model findings lib=review sha=8f62977 path=src/org/mockito/internal/invocation/InvocationMatcher.java count=2
+Mockito-3                                     without 1/1  with 0/0  alarms on the fix 0  
+2026/11/29 00:30:33 INFO dropped model findings lib=review sha=0403bc5 path=src/org/mockito/exceptions/Reporter.java count=1
+Mockito-30                                    without 1/1  with 0/0  alarms on the fix 0  
+Mockito-31                                    without 1/1  with 0/0  alarms on the fix 0  
+Mockito-34                                    without 1/1  with 0/0  alarms on the fix 0  
+2026/11/29 00:45:50 INFO dropped model findings lib=review sha=fcef182 path=src/org/mockito/internal/progress/HandyReturnValues.java count=1
+2026/11/29 00:51:51 INFO dropped model findings lib=review sha=716e69f path=src/org/mockito/internal/progress/HandyReturnValues.java count=3
+Mockito-35                                    without 3/3  with 0/0  alarms on the fix 2  
+2026/11/29 00:55:47 INFO dropped model findings lib=review sha=ec204f0 path=src/org/mockito/exceptions/Reporter.java count=4
+Mockito-4                                     without 0/0  with 0/0  alarms on the fix 0  
+Moderocky-ByteSkript-1dce2997                 without 0/0  with 0/0  alarms on the fix 0  
+TheAlgorithms-Java-4f151498                   without 1/1  with 0/0  alarms on the fix 0  
+TheAlgorithms-Java-96c1a966                   without 1/1  with 0/0  alarms on the fix 0  
+aws-aws-secretsmanager-jdbc-d25e52d6          without 1/1  with 0/0  alarms on the fix 1  
+2026/11/29 01:05:07 INFO dropped model findings lib=review sha=32a06f0 path=src/main/software/amazon/event/ruler/JsonRuleCompiler.java count=1
+2026/11/29 01:06:36 INFO dropped model findings lib=review sha=32a06f0 path=src/main/software/amazon/event/ruler/RuleCompiler.java count=1
+aws-event-ruler-68481127                      without 0/2  with 0/0  alarms on the fix 2  
+2026/11/29 01:10:04 INFO dropped model findings lib=review sha=0c8bc93 path=src/main/java/bsh/Operators.java count=1
+beanshell-beanshell-f345606a                  without 0/1  with 0/0  alarms on the fix 1  
+2026/11/29 01:11:57 INFO dropped model findings lib=review sha=1da0ccc path=src/main/java/io/github/cdimascio/dotenv/internal/DotenvParser.java count=1
+2026/11/29 01:13:29 INFO dropped model findings lib=review sha=87398a0 path=src/main/java/io/github/cdimascio/dotenv/internal/DotenvParser.java count=1
+cdimascio-dotenv-java-bbfbcfa6                without 0/0  with 0/0  alarms on the fix 1  
+cloudsimplus-cloudsimplus-61c8b942            without 1/1  with 0/0  alarms on the fix 0  
+2026/11/29 01:19:50 INFO dropped model findings lib=review sha=cb8796b path=src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java count=1
+crawler-commons-crawler-commons-2c2cb3bf      without 0/1  with 0/0  alarms on the fix 1  
+crowdin-crowdin-api-client-java-f0f22b2b      without 1/1  with 0/0  alarms on the fix 1  
+dmak-jaxb-xew-plugin-f4893513                 without 2/2  with 0/0  alarms on the fix 1  
+gradle-common-custom-user-data-gradle-plugin-982c7798 without 1/1  with 0/0  alarms on the fix 0  
+iipc-jwarc-d47a479c                           without 1/2  with 0/0  alarms on the fix 2  
+iipc-jwarc-e00ce46c                           without 1/1  with 0/0  alarms on the fix 2  
+jhy-jsoup-11191925                            without 1/1  with 0/0  alarms on the fix 0  
+2026/11/29 01:42:49 INFO dropped model findings lib=review sha=8ef3648 path=src/main/java/org/jsoup/parser/Tag.java count=1
+jhy-jsoup-195f484b                            without 0/0  with 0/0  alarms on the fix 0  
+jhy-jsoup-1e69577e                            without 0/0  with 0/0  alarms on the fix 1  
+2026/11/29 01:49:18 INFO dropped model findings lib=review sha=8e49930 path=src/main/java/org/jsoup/parser/HtmlTreeBuilder.java count=1
+2026/11/29 01:52:18 WARN model wrote nothing; call ended lib=model model=qwen3.5:9b after=3m0s
+2026/11/29 01:52:18 WARN model could not review file lib=review sha=8e49930 path=src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java err="the model wrote nothing for 3m0s; it may be busy or still loading"
+2026/11/29 01:57:33 WARN model wrote nothing; call ended lib=model model=qwen3.5:9b after=3m0s
+2026/11/29 01:57:33 WARN model could not review file lib=review sha=7f5067a path=src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java err="the model wrote nothing for 3m0s; it may be busy or still loading"
+jhy-jsoup-220a3b21                            without 0/0  with 0/0  alarms on the fix 0  
+jhy-jsoup-401c8b01                            without 0/0  with 0/0  alarms on the fix 0  
+jhy-jsoup-45ed0023                            without 2/2  with 0/0  alarms on the fix 1  
+2026/11/29 02:08:17 INFO dropped model findings lib=review sha=4b1ca8d path=src/main/java/org/jsoup/helper/W3CDom.java count=1
+2026/11/29 02:10:03 INFO dropped model findings lib=review sha=3ae7319 path=src/main/java/org/jsoup/helper/W3CDom.java count=1
+jhy-jsoup-4a278e9b                            without 0/0  with 0/0  alarms on the fix 0  
+jhy-jsoup-a3495822                            without 1/1  with 0/0  alarms on the fix 1  
+jhy-jsoup-a96ebc95                            without 1/1  with 0/0  alarms on the fix 2  
+jhy-jsoup-d126488d                            without 1/1  with 0/0  alarms on the fix 0  
+jitterted-ensembler-0963194c                  without 0/0  with 0/0  alarms on the fix 0  
+jitterted-ensembler-0e512e5b                  without 1/1  with 0/0  alarms on the fix 0  
+jitterted-ensembler-6207c9d4                  without 1/1  with 0/0  alarms on the fix 0  
+2026/11/29 02:34:00 INFO dropped model findings lib=review sha=6d00265 path=src/main/java/com/jitterted/mobreg/adapter/in/web/member/EnsembleSummaryView.java count=1
+jitterted-ensembler-c9faf3fb                  without 0/0  with 0/0  alarms on the fix 0  
+klausbrunner-solarpositioning-4d35aecb        without 2/2  with 0/0  alarms on the fix 1  
+retel-io-ari-proxy-610e9b67                   without 0/0  with 0/0  alarms on the fix -  checkout: fatal: cannot change to '/Users/abx/.cache/codist-bench/repos/retel-io__ari-proxy.git': No such file or directory
+salesforce-grammaticus-cdf67a1a               without 1/1  with 0/0  alarms on the fix 1  
+2026/11/29 02:46:10 INFO dropped model findings lib=review sha=0a7e158 path=src/main/java/net/snowflake/client/jdbc/SnowflakeConnectString.java count=1
+2026/11/29 02:47:15 INFO dropped model findings lib=review sha=0a7e158 path=src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java count=1
+snowflakedb-snowflake-jdbc-002bc9bb           without 0/1  with 0/0  alarms on the fix 1  
+2026/11/29 02:51:19 INFO dropped model findings lib=review sha=5ad8752 path=src/main/java/net/snowflake/client/jdbc/SnowflakeFileTransferAgent.java count=2
+snowflakedb-snowflake-jdbc-15a45aca           without 0/2  with 0/0  alarms on the fix 2  
+2026/11/29 02:56:37 INFO dropped model findings lib=review sha=f236a3f path=src/main/java/net/snowflake/client/config/SFClientConfigParser.java count=1
+snowflakedb-snowflake-jdbc-7444f58c           without 1/1  with 0/0  alarms on the fix 0  
+2026/11/29 02:58:06 WARN model reply not JSON lib=model model=qwen3.5:9b reply="{\n\"change\": \"The removed lines eliminated the conditional check for `this.delaySupplier` when building a `FixedBackOffPolicy`, so that supplier is no longer passed to the policy even if it was set.\",\n\"effect\": \"When a user calls `delaySupplier(supplier)` followed by `build()` without setting `multip"
+2026/11/29 02:58:06 WARN model could not review file lib=review sha=9a6ca7c path=src/main/java/org/springframework/retry/backoff/BackOffPolicyBuilder.java err="the model did not return valid JSON: {\n\"change\": \"The removed lines eliminated the conditional check for `this.delaySupplier` when building a `FixedBackOffPolicy`, so that supplier is no longer passed to the policy even if it was set.\",\n"
+spring-projects-spring-retry-e6091f79         without 0/1  with 0/0  alarms on the fix 1  
+stellar-java-stellar-sdk-1461c2fc             without 1/1  with 0/0  alarms on the fix 0  
+stellar-java-stellar-sdk-15cc6d2c             without 1/1  with 0/0  alarms on the fix 0  
+2026/11/29 03:04:39 WARN model went silent; call ended lib=model model=qwen3.5:9b after=30s reply="{\n  \"change\": \"The commit replaces a regex-based check for 'audio/ogg; codecs=opus' with a direct string equality check for 'audio/opus', and simultaneously removes the code in OPSHandler30 that strip"
+2026/11/29 03:04:39 WARN model could not review file lib=review sha=641f11a path=src/main/java/com/adobe/epubcheck/opf/OPFChecker30.java err="the model stopped writing words after: {\n  \"change\": \"The commit replaces a regex-based check for 'audio/ogg; codecs=opus' with a direct string equality check for 'audio/opus', and simultaneously removes the code in OPSHandler30 that strip"
+2026/11/29 03:05:45 WARN model went silent; call ended lib=model model=qwen3.5:9b after=30s reply="{\n  \"change\": \"The change replaces exact string equality checks for 'audio/opus' with a regex match against 'audio/ogg; codecs=opus', and adds a pre-processing step in OPSHandler30 to strip the 'codec"
+2026/11/29 03:05:45 WARN model could not review file lib=review sha=269df09 path=src/main/java/com/adobe/epubcheck/opf/OPFChecker30.java err="the model stopped writing words after: {\n  \"change\": \"The change replaces exact string equality checks for 'audio/opus' with a regex match against 'audio/ogg; codecs=opus', and adds a pre-processing step in OPSHandler30 to strip the 'codec"
+2026/11/29 03:07:05 INFO dropped model findings lib=review sha=269df09 path=src/main/java/com/adobe/epubcheck/ops/OPSHandler30.java count=1
+w3c-epubcheck-0759a82a                        without 0/0  with 0/0  alarms on the fix 1  
+2026/11/29 03:09:33 INFO dropped model findings lib=review sha=590cd78 path=src/main/java/com/adobe/epubcheck/tool/EpubChecker.java count=2
+w3c-epubcheck-49aacb23                        without 0/1  with 0/0  alarms on the fix 1  
+2026/11/29 03:11:53 INFO dropped model findings lib=review sha=8bba186 path=src/main/java/org/xtx/ut4converter/t3d/T3DActor.java count=1
+xtremexp-UT4X-Converter-e719841e              without 0/0  with 0/0  alarms on the fix 0  
+
+bugs located: one reading 65 of 120, with a second reading 0 of 120
+one reading: located by an alarm (not a note) 56 of 119 usable bugs
+fixed versions: 53 of 115 with at least one alarm (69 alarms in all); notes are not counted

@@ -45,11 +45,14 @@ is labelled by hand. `-once` reviews once; without it, one reading is compared w
 go run ./review -once -model qwen3.5:9b -out results/run.json review/bugs-118.txt
 ```
 
-Result with Codist v0.9.0 and `qwen3.5:9b`, 2026-11-18: of 119 bugs, a finding near 67, **the bug named in 49**, a
-related point in 12, the right line for the wrong reason in 6; 28 of the 49 shown as alarms. `qwen2.5-coder:14b`
-named 51 of 118 in 2026-11-04, but mostly different bugs: 25 both, 75 together. The fixed versions were not reviewed,
-so there is no false-alarm count yet ([#3](https://github.com/abxengg/codist-eval/issues/3)). Results and labels:
-[review/results](review/results), notes in [review/RESULTS.md](review/RESULTS.md).
+It also reviews each **fixed version** (the fix committed again on top of the bug), so every alarm there is on code
+that is right: the false-alarm rate on real code (`-fixed`, on by default).
+
+Result with Codist v0.12.0 and `qwen3.5:9b`, 2026-11-27 to 29: of 119 bugs, a finding near 65, **the bug named in
+45**, **41 of them shown as alarms** (28 of 49 with v0.9.0), a related point in 10, the right line for the wrong
+reason in 10. On the 115 fixed versions the model could read, **the model raised an alarm on 27** (35 alarms), and the
+path-count check on 28 (34 alarms); only 2 versions have both. 37 bugs are named in both runs; together 57 of
+119. Results and labels: [review/results](review/results), notes in [review/RESULTS.md](review/RESULTS.md).
 
 ## testbed: test projects with planted bugs
 

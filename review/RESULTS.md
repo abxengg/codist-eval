@@ -1,5 +1,41 @@
 # Review measurements
 
+## The 120 development bugs with Codist v0.12.0, and their fixed versions, 2026-11-27 to 29
+
+codist-review v0.14.0 (Codist v0.12.0) with codist-java at 68a400b and `qwen3.5:9b`, one reading (`-once`), the same
+119 usable bugs, each from an empty store. New in this run: each **fixed version** is reviewed too (the fix committed
+again on top of the bug), so every alarm on it is on code that is right; and Mockito's top-level `test/` is skipped.
+
+| | bugs of 119 | v0.9.0 run |
+|---|---|---|
+| a finding within 3 lines of the bug (located, an upper bound) | 65 | 67 |
+| named the bug (read against the real fix) | **45** | 49 |
+| related | 10 | 12 |
+| right line, wrong reason | 10 | 6 |
+| named and shown as an alarm, not a note | **41** | 28 |
+
+| Fixed versions (right code) | of 115 |
+|---|---|
+| with at least one alarm | 53 (69 alarms) |
+| with an alarm from the model | **27** (35 alarms) |
+| with an alarm from the path-count check (`… has N paths`) | 28 (34 alarms); 2 have both |
+
+- **Alarms, not notes:** 41 of the 45 named bugs were shown as alarms, against 28 of 49. The filters of v0.14.0 keep
+  the bugs the model found.
+- **Named:** 45 against 49 is within what one reading of a small model varies: 37 bugs are named in both runs, 8
+  only now, 12 only before (7 of them have no finding near the bug this time). Together 57 of 119.
+- **False alarms:** the model raised an alarm on 27 of 115 versions that are right (23%). Half of all alarms on
+  right code are the path-count check, which flags a long method whether or not it has a bug; it also accounts for 4
+  of the 10 "right line, wrong reason" hits.
+- **Not read:** the model could not read 6 bug commits and 4 fixed ones. The bugs count as missed; the fixed ones
+  are left out of the 115.
+- 7.7 hours of review: about 2.1 minutes a bug and 1.8 a fixed version.
+
+Raw results: `results/real-118-qwen3.5-9b-main-2026-11-27.json`, labels
+`results/labels-qwen3.5-9b-main-2026-11-27.json` (the labels of the v0.9.0 run were kept where the finding near the
+bug was the same; the 22 new or changed ones were read against the fix), log of the second half
+`results/real-118-main-2026-11-27.log`.
+
 ## The 120 development bugs with Codist v0.9.0, 2026-11-18
 
 codist-review v0.13.0 with `qwen3.5:9b`, one reading (`-once`), each bug committed back into its fixed version with a
