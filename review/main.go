@@ -20,6 +20,7 @@ import (
 	"strings"
 	"time"
 
+	cloud "github.com/abxengg/codist-cloud"
 	git "github.com/abxengg/codist-git"
 	model "github.com/abxengg/codist-model"
 	review "github.com/abxengg/codist-review"
@@ -55,9 +56,15 @@ type result struct {
 	Problems string `json:",omitempty"`
 }
 
+// failed says whether a reading of the bug, or of its fix, did not finish.
+func failed(r result) bool {
+	return r.Without.Error != "" || r.With.Error != "" || (r.Fixed != nil && r.Fixed.Error != "")
+}
+
 func main() {
 	name := flag.String("model", "qwen2.5-coder:7b", "model on the server")
 	url := flag.String("url", "http://localhost:11434", "model server")
+	service := flag.String("cloud", "", "review with this cloud service's model (codist-cloud) instead of the model server: gemini, anthropic, openai...; -model names the model, the key comes from the service's variable")
 	out := flag.String("out", "review-results.json", "where to write results")
 	cache := flag.String("cache", filepath.Join(os.Getenv("HOME"), ".cache/codist-bench/repos"), "benchmark clones")
 	once := flag.Bool("once", false, "review each bug once, without the second-reading variant")
@@ -69,6 +76,32 @@ func main() {
 		fail(err)
 	}
 	client := model.New(*url, *name, 8192)
+	// limited says whether a cloud model is out of its limit (the service's day, or the daily spending limit), and why: the
+	// run then stops, and run again it carries on.
+	var limited func() (bool, string)
+	if *service != "" {
+		s, ok := cloud.Find(*service)
+		if !ok {
+			fail(fmt.Errorf("no cloud service %q: %s", *service, cloud.Names()))
+		}
+		m, err := cloud.New(s, *name)
+		if err != nil {
+			fail(err)
+		}
+		// What the run costs is kept next to its results; CODIST_CLOUD_PRICE prices a service Codist has no prices for.
+		spend, err := cloud.NewSpend(strings.TrimSuffix(*out, ".json") + "-spend")
+		if err == nil {
+			err = m.Limit(spend)
+		}
+		if err != nil {
+			fail(err)
+		}
+		client.Name, client.Remote = m.Name, m
+		limited = func() (bool, string) {
+			ok, note := m.Status(context.Background())
+			return !ok && (strings.Contains(note, cloud.ErrPaused.Error()) || strings.Contains(note, cloud.ErrDailyLimit.Error())), note
+		}
+	}
 	if ok, note := client.Status(context.Background()); !ok {
 		fail(fmt.Errorf("%s", note))
 	}
@@ -86,6 +119,19 @@ func main() {
 			continue
 		}
 		res := runBug(f[0], filepath.Join(*cache, f[1]), f[2], client, *once, *reviewFix)
+		if limited != nil {
+			if stop, why := limited(); stop {
+				if failed(res) { // the limit came while this bug was read: it is read again on the next run
+					fmt.Printf("%-45s not finished\n", res.Bug)
+				} else {
+					results = append(results, res)
+					b, _ := json.MarshalIndent(results, "", " ")
+					_ = os.WriteFile(*out, b, 0o644)
+				}
+				fmt.Printf("\nstopped: %s\nThe same command then carries on from the %d bugs done.\n", why, len(results))
+				break
+			}
+		}
 		results = append(results, res)
 		fixedAlarms := "-"
 		if res.Fixed != nil {

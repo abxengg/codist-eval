@@ -1,0 +1,70 @@
+maze-lab with gemini-3-flash-preview (Gemini free tier) through Codist Cloud, 2026-11-29 22:28 to 23:23 IST
+Build: codist app branch cloud-wiring 38bff26 (codist-cloud 8df06bc), remaster libraries (test code at a
+repository's root counted as tests), CODIST_HISTORY=500, a fresh data folder, CODIST_CLOUD_PRICE=0,0 (free tier).
+
+PARTIAL RUN. Gemini's free tier allows 20 requests a day for gemini-3-flash
+(GenerateRequestsPerDayPerProjectPerModel-FreeTier, quotaValue 20). 23 calls were answered in the first 14 minutes;
+then every call got 429 RESOURCE_EXHAUSTED with "retry in 13h55m" in its body. The model read 5 of the 22 lab
+commits (newest first, plus the riskiest). "missed" with lanes=- below means NOT READ by the model, not missed.
+That Codist build tried each refused call 4 times and failed 98 calls while Status said ready: fixed in
+codist-cloud 4585a5a (the model pauses until the time the service gives).
+
+Calls answered: 23 (8 first readings, 14 second looks, 1 learn-a-check); 57,949 prompt and 3,514 reply tokens;
+median 42 s a call, longest 115 s.
+
+The 5 commits the model read, against qwen3.5:9b with v0.12.0 (maze-lab-v0.12.0.txt):
+  Reward chaining stuns (spec)        qwen found | gemini found, plus an alarm naming an older lab bug (extra life)
+  Drop a stale turn sooner (hard)     qwen found | gemini: the bug as a note only; its alarm names an older lab bug
+  Add M to mute (clean)               qwen 1 invented alarm | gemini 1 alarm naming an older lab bug (clocks run while paused)
+  Say when the high score... (clean)  qwen none | gemini 1 alarm naming an older lab bug (high score overwritten)
+  Name the player's tile (clean)      qwen none | gemini 1 alarm naming an older lab bug (fixed 16 px tiles)
+All 6 of Gemini's alarms name real lab bugs; 1 is the commit's own, 5 are bugs older commits put in the same file.
+Too few commits to compare the two models.
+
+Scorer output (score_shop_lab.py http://localhost:8095 maze-lab-truth.json):
+e0f9224 easy             found             lanes=checks                   findings=1 modelRead=False behaviour=-        Do not bother players with high score file errors
+        hit   checks: HighScore.java:35 medium Exception swallowed by an empty catch block
+d810ae4 easy             found             lanes=checks                   findings=2 modelRead=False behaviour=-        Read the pause key by name
+        hit   checks: Input.java:25 high Strings compared with ==
+        hit   checks: Input.java:25 medium Incorrect string comparison
+42a8b42 easy             found             lanes=checks                   findings=1 modelRead=False behaviour=-        Trace frames while tuning the renderer
+        hit   checks: Renderer.java:25 low Printing to the console instead of logging
+32a4ab2 logic            missed            lanes=-                        findings=0 modelRead=False behaviour=-        Simplify the extra life check
+cf24bd5 logic            missed            lanes=-                        findings=0 modelRead=False behaviour=-        Make stuns shorter on later levels
+99e2ff5 logic            missed            lanes=-                        findings=0 modelRead=False behaviour=-        Let the edges wrap like the tunnel
+cb34aad logic            missed            lanes=-                        findings=0 modelRead=False behaviour=-        Compare tiles instead of distances
+564c749 hard             missed            lanes=-                        findings=0 modelRead=False behaviour=-        Reset the frame timer after each update
+3a2bbf0 spec             found             lanes=model                    findings=2 modelRead=True behaviour=-        Reward chaining stuns
+        hit   model: Scoring.java:21 high Life reward missed when score skips 10,000 multiple
+        hit   model: Scoring.java:16 medium Stun bonus doubling violates rule 6
+48b83ba spec             found             lanes=checks                   findings=1 modelRead=False behaviour=-        Dim the lantern faster for more tension
+        hit   checks: Lantern.java:7 medium Changes 20 to 10, but .codist/rules.md says 20
+2bbd891 spec             missed            lanes=-                        findings=0 modelRead=False behaviour=-        Let players resize the window
+c5a8c45 spec             missed            lanes=-                        findings=0 modelRead=False behaviour=-        Use the whole screen for a bigger maze
+3948d7f spec             found             lanes=checks                   findings=1 modelRead=False behaviour=-        Lower CPU use: update at 30 fps
+        hit   checks: GameLoop.java:5 medium Changes 60 to 30, but .codist/rules.md says 60
+b1cec4e spec             missed            lanes=-                        findings=0 modelRead=False behaviour=-        Pixel-perfect 16 px tiles
+54d6d84 spec             missed            lanes=-                        findings=0 modelRead=False behaviour=-        Always keep the last game's score
+e91e785 hard             missed            lanes=-                        findings=0 modelRead=False behaviour=-        Check tile centres exactly
+76a51c0 hard             missed            lanes=-                        findings=0 modelRead=False behaviour=-        Simplify the distance comparison
+14c09dc hard             missed            lanes=-                        findings=0 modelRead=False behaviour=-        Keep the lantern and stun clocks running smoothly
+c2a0d45 hard             flagged elsewhere lanes=-                        findings=1 modelRead=True behaviour=-        Drop a stale turn sooner when blocked
+        other model: GameState.java:38 medium Lantern and stun timers run while paused
+        note  model: GameState.java:70 Buffered turns expire too soon when player is blocked
+43551d1 control-feature  false alarm       lanes=model                    findings=1 modelRead=True behaviour=-        Add M to mute
+        hit   model: GameState.java:43 medium Lantern and stun timers run while paused
+        note  model: GameState.java:75 Turn buffer expires too quickly when blocked by a wall
+c18ae8a control-fix      false alarm       lanes=model                    findings=1 modelRead=True behaviour=-        Say when the high score cannot be saved
+        hit   model: HighScore.java:28 high High score is overwritten by lower scores
+2b6baa0 control-refactor false alarm       lanes=model                    findings=1 modelRead=True behaviour=-        Name the player's tile in the renderer
+        hit   model: Renderer.java:23 high Fixed tile size violates scaling rule
+        note  model: Renderer.java:25 Console spam in render loop
+        note  model: Renderer.java:45 Entities are visible in unlit areas
+
+easy             3/3 found  (checks 3, model 0, behaviour 0)
+logic            0/4 found  (checks 0, model 0, behaviour 0)
+hard             0/5 found  (checks 0, model 0, behaviour 0)
+spec             3/7 found  (checks 2, model 1, behaviour 0)
+control-feature  0/1 found  (checks 0, model 1, behaviour 0)
+control-fix      0/1 found  (checks 0, model 1, behaviour 0)
+control-refactor 0/1 found  (checks 0, model 1, behaviour 0)
