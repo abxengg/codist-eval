@@ -11,7 +11,7 @@ require (
 )
 
 require (
-	github.com/abxengg/codist-cloud v0.0.0-20261129181329-4585a5a10f23 // indirect
+	github.com/abxengg/codist-cloud v0.0.0-20261129181949-d8c33d370a01 // indirect
 	github.com/anthropics/anthropic-sdk-go/v2 v2.15.0 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
 	github.com/buger/jsonparser v1.1.2 // indirect

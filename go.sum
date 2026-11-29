@@ -4,6 +4,8 @@ github.com/abxengg/codist-cloud v0.0.0-20261129165858-8df06bc38344 h1:wlKc6HYHSg
 github.com/abxengg/codist-cloud v0.0.0-20261129165858-8df06bc38344/go.mod h1:j36N+e3aShGTJJsdWhmHxG/r8McBrHl1sznw7K2U6OY=
 github.com/abxengg/codist-cloud v0.0.0-20261129181329-4585a5a10f23 h1:RRSu8eaw/gzVcrVuCm5VSqJ54yCytnad+4QfiHGG9sU=
 github.com/abxengg/codist-cloud v0.0.0-20261129181329-4585a5a10f23/go.mod h1:j36N+e3aShGTJJsdWhmHxG/r8McBrHl1sznw7K2U6OY=
+github.com/abxengg/codist-cloud v0.0.0-20261129181949-d8c33d370a01 h1:UG/NT6Q2X+Esvdq+fbIENx+K8aJ0sLbCQY6OahJ6+nA=
+github.com/abxengg/codist-cloud v0.0.0-20261129181949-d8c33d370a01/go.mod h1:j36N+e3aShGTJJsdWhmHxG/r8McBrHl1sznw7K2U6OY=
 github.com/abxengg/codist-git v0.7.0 h1:Bbii91WYN4qTjLqzEDw0U/Ba/n+7ErCHUhcTW0x5Gn0=
 github.com/abxengg/codist-git v0.7.0/go.mod h1:VzPRB84JgwgZZt3GG8CBfFeqWSGQCMbVYv+/kEz/P1I=
 github.com/abxengg/codist-java v0.6.0 h1:33gs/6FniMY0qkn5XbfBLpsri+5xKs9GLmVDGim8GXA=
